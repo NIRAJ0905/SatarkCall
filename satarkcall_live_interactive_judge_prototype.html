@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>SatarkCall — AI Shield Against Digital Arrest Scams</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111f;
+      --panel: #0e1b2c;
+      --panel-soft: #111f32;
+      --line: #20334b;
+      --text: #edf5ff;
+      --muted: #91a4bc;
+      --cyan: #45e3d0;
+      --blue: #63a7ff;
+      --green: #58d69a;
+      --orange: #ffb454;
+      --red: #ff6b73;
+      --shadow: 0 16px 44px rgba(0, 0, 0, .22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% -10%, rgba(47, 117, 172, .19), transparent 36rem),
+        radial-gradient(ellipse at 95% 3%, rgba(33, 187, 176, .10), transparent 32rem),
+        var(--bg);
+      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+    .wrap { width: min(1160px, calc(100% - 36px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7, 17, 31, .88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(145, 164, 188, .16);
+    }
+    .topbar-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: max-content; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid rgba(69, 227, 208, .5); border-radius: 14px;
+      color: var(--cyan); background: rgba(69, 227, 208, .09);
+      box-shadow: 0 0 24px rgba(69, 227, 208, .08);
+    }
+    .brand-mark svg { width: 24px; }
+    .brand-name { font-size: 19px; line-height: 1.15; font-weight: 800; letter-spacing: -.5px; }
+    .brand-name span { color: var(--cyan); }
+    .brand-caption { color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .nav { display: flex; gap: 5px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a { padding: 8px 10px; white-space: nowrap; border-radius: 9px; color: var(--muted); font-size: 12px; }
+    .nav a:hover, .nav a:focus-visible { color: var(--text); background: var(--panel-soft); outline: none; }
+    main { padding-block: 30px 56px; }
+    section { scroll-margin-top: 94px; }
+    .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; margin-bottom: 22px; }
+    .eyebrow { color: var(--cyan); font-size: 11px; font-weight: 750; letter-spacing: 1.3px; text-transform: uppercase; }
+    h1 { margin: 6px 0 7px; font-size: clamp(26px, 4vw, 37px); letter-spacing: -1.2px; line-height: 1.12; }
+    h2 { margin: 0; font-size: 18px; letter-spacing: -.3px; }
+    h3 { margin: 0; font-size: 14px; }
+    p { margin: 0; }
+    .subtle { color: var(--muted); font-size: 13px; }
+    .status { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border: 1px solid rgba(88, 214, 154, .25); border-radius: 12px; background: rgba(88, 214, 154, .07); color: #a9edca; font-size: 12px; white-space: nowrap; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px rgba(88, 214, 154, .6); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 22px; }
+    .stat, .card {
+      border: 1px solid rgba(145, 164, 188, .15); border-radius: 17px;
+      background: linear-gradient(145deg, rgba(17, 31, 50, .96), rgba(11, 24, 40, .96));
+      box-shadow: var(--shadow);
+    }
+    .stat { min-height: 104px; padding: 17px 18px; }
+    .stat-label { color: var(--muted); font-size: 12px; }
+    .stat-value { margin-top: 7px; font-size: 26px; font-weight: 800; letter-spacing: -.8px; }
+    .stat-foot { margin-top: 1px; color: #71859d; font-size: 10px; }
+    .card { padding: 20px; }
+    .section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 16px; }
+    .section-heading .subtle { margin-top: 4px; }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 16px; align-items: start; }
+    .stack { display: grid; gap: 16px; }
+    .scenario-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin: 0 0 16px; }
+    .scenario {
+      min-height: 86px; text-align: left; padding: 11px; color: var(--text);
+      background: #0a1727; border: 1px solid var(--line); border-radius: 12px;
+      transition: border-color .18s, transform .18s, background .18s;
+    }
+    .scenario:hover { transform: translateY(-2px); border-color: rgba(69, 227, 208, .55); background: #102137; }
+    .scenario b { display: block; font-size: 11px; line-height: 1.3; }
+    .scenario span { display: block; color: var(--muted); font-size: 10px; margin-top: 6px; line-height: 1.35; }
+    .field-label { display: block; color: #cbd8e8; font-size: 12px; font-weight: 650; margin-bottom: 7px; }
+    textarea, input[type="text"], input[type="tel"], input[type="password"] {
+      width: 100%; color: var(--text); background: #091625; border: 1px solid #263b55;
+      border-radius: 11px; padding: 12px 13px; outline: none;
+    }
+    textarea { min-height: 145px; resize: vertical; line-height: 1.55; }
+    textarea:focus, input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(69, 227, 208, .1); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 11px; }
+    .btn { border: 1px solid transparent; border-radius: 10px; padding: 10px 14px; font-weight: 700; font-size: 12px; transition: .18s; }
+    .btn-primary { background: var(--cyan); color: #05201e; }
+    .btn-primary:hover { background: #77f2e3; transform: translateY(-1px); }
+    .btn-secondary { background: #14243a; color: var(--text); border-color: #2b405b; }
+    .btn-secondary:hover { background: #1a2e47; border-color: #48617e; }
+    .btn-danger { background: rgba(255, 107, 115, .12); color: #ffb1b5; border-color: rgba(255, 107, 115, .32); }
+    .btn:disabled { opacity: .48; cursor: not-allowed; transform: none; }
+    .tiny-note { color: #8498b0; font-size: 11px; margin-top: 11px; }
+    .result { margin-top: 16px; padding: 15px; border-radius: 13px; background: #0a1727; border: 1px solid var(--line); }
+    .result.empty { display: flex; min-height: 95px; align-items: center; color: var(--muted); font-size: 13px; }
+    .result-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .result-category { font-size: 14px; font-weight: 750; }
+    .risk-badge { border-radius: 99px; padding: 5px 9px; font-size: 10px; font-weight: 800; letter-spacing: .5px; }
+    .low { color: var(--green); background: rgba(88, 214, 154, .12); }
+    .medium { color: var(--orange); background: rgba(255, 180, 84, .13); }
+    .high { color: #ffc078; background: rgba(255, 141, 63, .17); }
+    .critical { color: #ff9ca2; background: rgba(255, 107, 115, .15); }
+    .score-row { display: flex; align-items: baseline; gap: 5px; margin-top: 10px; }
+    .score-num { font-size: 30px; font-weight: 850; letter-spacing: -1px; }
+    .score-denom { color: var(--muted); font-size: 12px; }
+    .meter { height: 7px; margin-top: 8px; border-radius: 8px; background: #1c2c41; overflow: hidden; }
+    .meter > span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--green); transition: width .45s ease, background .3s; }
+    .factor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
+    .factor { padding: 8px; border-radius: 9px; background: #101f32; color: var(--muted); font-size: 10px; }
+    .factor b { display: block; margin-top: 2px; color: var(--text); font-size: 12px; }
+    .list-title { margin: 14px 0 5px; color: #cbd8e8; font-size: 11px; font-weight: 750; }
+    .list { margin: 0; padding-left: 17px; color: #a9bad0; font-size: 12px; }
+    .list li + li { margin-top: 3px; }
+    .advice { margin-top: 11px; padding: 10px 11px; border-left: 2px solid var(--cyan); border-radius: 0 8px 8px 0; background: rgba(69, 227, 208, .06); color: #c6d6e8; font-size: 12px; }
+    .breakdown { display: grid; gap: 12px; }
+    .break-row { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; font-size: 11px; }
+    .break-row span { color: var(--muted); }
+    .break-row b { font-size: 11px; }
+    .break-track { grid-column: 1 / -1; height: 5px; border-radius: 6px; background: #1d2c40; overflow: hidden; }
+    .break-track i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: inherit; transition: width .35s ease; }
+    .legend { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+    .legend span { border: 1px solid var(--line); border-radius: 99px; padding: 4px 8px; color: var(--muted); font-size: 9px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .audio-box { min-height: 126px; display: grid; place-items: center; text-align: center; padding: 16px; border: 1px dashed #34506f; border-radius: 13px; background: rgba(9, 22, 37, .7); }
+    .audio-box input { max-width: 100%; margin-top: 10px; color: var(--muted); font-size: 11px; }
+    .audio-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 13px; }
+    .audio-metric { padding: 10px; border-radius: 10px; background: #0a1727; }
+    .audio-metric span { display: block; color: var(--muted); font-size: 10px; }
+    .audio-metric b { display: block; font-size: 13px; margin-top: 4px; }
+    .experimental { margin-top: 12px; padding: 10px 11px; color: #d6bd91; background: rgba(255, 180, 84, .07); border: 1px solid rgba(255, 180, 84, .17); border-radius: 10px; font-size: 11px; }
+    .guardian-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .guardian-alert { margin-top: 14px; padding: 14px; border: 1px solid rgba(255, 107, 115, .24); border-radius: 12px; background: rgba(255, 107, 115, .06); }
+    .alert-copy { margin-top: 9px; color: #d8e1eb; font-size: 12px; }
+    .demo-label { display: inline-flex; align-items: center; gap: 6px; color: var(--orange); font-size: 10px; font-weight: 750; text-transform: uppercase; letter-spacing: .5px; }
+    .upi-status { padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: #0a1727; }
+    .upi-status.locked { border-color: rgba(255, 107, 115, .5); background: rgba(87, 22, 33, .24); }
+    .countdown { color: var(--red); font-size: 25px; font-weight: 850; font-variant-numeric: tabular-nums; }
+    .upi-controls { display: grid; gap: 10px; margin-top: 12px; }
+    .upi-controls input { max-width: 220px; }
+    .history-table { width: 100%; border-collapse: collapse; min-width: 650px; font-size: 11px; }
+    .history-table th { color: var(--muted); text-align: left; font-weight: 650; padding: 9px; border-bottom: 1px solid var(--line); }
+    .history-table td { padding: 10px 9px; border-bottom: 1px solid rgba(145, 164, 188, .09); color: #d0ddeb; }
+    .history-wrap { overflow-x: auto; }
+    .empty-history { padding: 25px 10px; color: var(--muted); text-align: center; font-size: 12px; }
+    .privacy-strip { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; padding: 13px 15px; border: 1px solid rgba(69, 227, 208, .18); border-radius: 12px; color: #9eb4c9; background: rgba(69, 227, 208, .04); font-size: 11px; }
+    .privacy-strip b { color: var(--cyan); }
+    footer { border-top: 1px solid rgba(145, 164, 188, .14); padding: 19px 0 24px; color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    #toast-container { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: grid; gap: 8px; width: min(360px, calc(100% - 36px)); }
+    .toast { padding: 12px 14px; border: 1px solid #36506b; border-radius: 11px; background: #14243a; color: var(--text); box-shadow: var(--shadow); font-size: 12px; animation: toast-in .18s ease-out; }
+    .toast.error { border-color: rgba(255, 107, 115, .6); }
+    .toast.success { border-color: rgba(88, 214, 154, .55); }
+    @keyframes toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 900px) {
+      .topbar-inner { align-items: flex-start; flex-direction: column; gap: 8px; padding-block: 12px; }
+      .nav { width: 100%; }
+      .grid-main { grid-template-columns: 1fr; }
+      .scenario-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 24px, 1160px); }
+      main { padding-top: 21px; }
+      .hero { align-items: flex-start; flex-direction: column; }
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .stat { min-height: 90px; padding: 13px; }
+      .stat-value { font-size: 23px; }
+      .scenario-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .guardian-grid { grid-template-columns: 1fr; }
+      .card { padding: 15px; }
+      .factor-grid { grid-template-columns: repeat(2, 1fr); }
+      .status { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast-container" aria-live="polite"></div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#dashboard" aria-label="SatarkCall dashboard">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div><div class="brand-name">Satark<span>Call</span></div><div class="brand-caption">Your AI shield against digital arrest scams</div></div>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#dashboard">Dashboard</a><a href="#detection">Scam Detection</a><a href="#voice">Voice Analysis</a>
+        <a href="#guardian">Guardian Alert</a><a href="#upi">UPI Protection</a><a href="#history">History</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="dashboard">
+      <div class="hero">
+        <div><div class="eyebrow">Personal safety console</div><h1>Stay calm. Verify. Stay protected.</h1><p class="subtle">A transparent scam-risk demo for suspicious calls, messages, and payment pressure.</p></div>
+        <div class="status"><span class="dot"></span><span>Protection demo is ready · analysis runs in this browser</span></div>
+      </div>
+      <div class="stats" aria-label="Dashboard summary">
+        <div class="stat"><div class="stat-label">Latest risk score</div><div class="stat-value" id="stat-risk">—</div><div class="stat-foot" id="stat-risk-level">Analyze a conversation to begin</div></div>
+        <div class="stat"><div class="stat-label">Conversations analyzed</div><div class="stat-value" id="stat-count">0</div><div class="stat-foot">Metadata stored on this device</div></div>
+        <div class="stat"><div class="stat-label">Threats flagged</div><div class="stat-value" id="stat-threats">0</div><div class="stat-foot">High or critical demo findings</div></div>
+        <div class="stat"><div class="stat-label">UPI circuit breaker</div><div class="stat-value" id="stat-upi">Ready</div><div class="stat-foot">In-app simulation only</div></div>
+      </div>
+    </section>
+
+    <section id="detection" class="grid-main">
+      <div class="card">
+        <div class="section-heading"><div><h2>Conversation risk check</h2><p class="subtle">Paste a suspicious message or call transcript. Scoring uses visible keyword rules, not a trained AI model.</p></div><span class="eyebrow">Local heuristic</span></div>
+        <div class="scenario-grid" aria-label="Demo scenarios">
+          <button class="scenario" data-scenario="normal"><b>A · Normal conversation</b><span>Routine bank-service call</span></button>
+          <button class="scenario" data-scenario="cbi"><b>B · Fake CBI officer</b><span>Arrest warrant pressure</span></button>
+          <button class="scenario" data-scenario="digital"><b>C · Digital arrest + RBI</b><span>Surveillance and transfer demand</span></button>
+          <button class="scenario" data-scenario="customs"><b>D · Customs parcel threat</b><span>Seizure and urgent call</span></button>
+          <button class="scenario" data-scenario="otp"><b>E · OTP + UPI fraud</b><span>Credential and payment request</span></button>
+        </div>
+        <label class="field-label" for="conversation-input">Conversation text</label>
+        <textarea id="conversation-input" placeholder="Example: Hello, I am calling to confirm your appointment for tomorrow at 10 AM. You can check the details on the official website."></textarea>
+        <div class="actions">
+          <button class="btn btn-primary" id="analyze-button">Analyze conversation</button>
+          <button class="btn btn-secondary" id="clear-input-button">Clear</button>
+          <span class="subtle" id="analysis-status" aria-live="polite">Nothing analyzed yet</span>
+        </div>
+        <div class="result empty" id="analysis-result" aria-live="polite">Your risk score, detected phrases, explanation, and recommended next step will appear here.</div>
+        <div class="privacy-strip"><span>◈</span><p><b>Privacy:</b> the pasted conversation is analyzed in-page and is not saved. History stores only time, score, category, and demo action status.</p></div>
+      </div>
+
+      <aside class="card">
+        <div class="section-heading"><div><h2>Why this score?</h2><p class="subtle">Signals add points and the total is capped at 100.</p></div></div>
+        <div class="breakdown">
+          <div class="break-row"><span>Scam / impersonation intent</span><b id="factor-intent">0 pts</b><div class="break-track"><i id="bar-intent"></i></div></div>
+          <div class="break-row"><span>Financial or credential demand</span><b id="factor-financial">0 pts</b><div class="break-track"><i id="bar-financial"></i></div></div>
+          <div class="break-row"><span>Coercion / surveillance</span><b id="factor-coercion">0 pts</b><div class="break-track"><i id="bar-coercion"></i></div></div>
+          <div class="break-row"><span>Urgency / pressure</span><b id="factor-urgency">0 pts</b><div class="break-track"><i id="bar-urgency"></i></div></div>
+        </div>
+        <div class="legend"><span>0–30 Low</span><span>31–60 Medium</span><span>61–80 High</span><span>81–100 Critical</span></div>
+        <p class="tiny-note">A score is a screening aid, not proof of fraud. Rules can miss new wording and may flag legitimate conversations.</p>
+      </aside>
+    </section>
+
+    <div class="two-col">
+      <section id="voice" class="card">
+        <div class="section-heading"><div><h2>Voice analysis</h2><p class="subtle">Measure basic audio characteristics locally. No recording is retained.</p></div><span class="eyebrow">Experimental</span></div>
+        <div class="audio-box">
+          <div><div><b>Analyze a local audio file</b></div><p class="subtle">WAV, MP3, or another browser-supported audio file</p><input id="audio-file" type="file" accept="audio/*" aria-label="Choose audio file"></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-secondary" id="record-button">Start microphone recording</button>
+          <button class="btn btn-danger" id="stop-record-button" disabled>Stop and analyze</button>
+        </div>
+        <div class="audio-metrics" aria-live="polite">
+          <div class="audio-metric"><span>Duration</span><b id="audio-duration">—</b></div>
+          <div class="audio-metric"><span>Average level (RMS)</span><b id="audio-rms">—</b></div>
+          <div class="audio-metric"><span>Zero-crossing rate</span><b id="audio-zcr">—</b></div>
+        </div>
+        <div class="experimental"><b>Synthetic-voice indicator: not assessed.</b> These basic measurements are not a validated deepfake detector and cannot establish whether a voice is genuine.</div>
+      </section>
+
+      <section id="guardian" class="card">
+        <div class="section-heading"><div><h2>Guardian alert</h2><p class="subtle">Set a trusted contact for the alert preview.</p></div><span class="demo-label">● Demo only</span></div>
+        <div class="guardian-grid">
+          <div><label class="field-label" for="guardian-name">Guardian name</label><input id="guardian-name" type="text" autocomplete="name" placeholder="e.g. Asha Sharma"></div>
+          <div><label class="field-label" for="guardian-phone">Guardian phone</label><input id="guardian-phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></div>
+        </div>
+        <div class="actions"><button class="btn btn-secondary" id="save-guardian-button">Save contact on this device</button><button class="btn btn-secondary" id="forget-guardian-button">Forget contact</button><button class="btn btn-primary" id="send-alert-button">Simulate guardian alert</button><a class="btn btn-secondary" id="sms-link" href="#" hidden>Open SMS draft</a></div>
+        <div class="guardian-alert"><span class="demo-label">Notification preview · not sent automatically</span><p class="alert-copy" id="guardian-message">SATARKCALL ALERT: A potentially dangerous Digital Arrest or financial fraud conversation has been detected. Please contact the user immediately. Do not allow any money transfer or OTP sharing.</p></div>
+      </section>
+    </div>
+
+    <div class="two-col">
+      <section id="upi" class="card">
+        <div class="section-heading"><div><h2>UPI safety circuit breaker</h2><p class="subtle">Critical scores activate a 15-minute in-app cooldown. This does not block actual payment apps.</p></div><span class="eyebrow">Simulation</span></div>
+        <div class="upi-status" id="upi-status-box">
+          <div class="section-heading" style="margin:0"><div><h3 id="upi-state-title">Circuit breaker is ready</h3><p class="subtle" id="upi-state-description">A critical analysis (81+) starts the demo cooldown.</p></div><div class="countdown" id="cooldown-display"></div></div>
+        </div>
+        <div class="upi-controls">
+          <button class="btn btn-secondary" id="demo-payment-button">Try demo payment</button>
+          <div><label class="field-label" for="guardian-pin">Guardian PIN override <span class="subtle">(demo default: 4829)</span></label><div class="actions" style="margin-top:0"><input id="guardian-pin" type="password" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="4-digit PIN" aria-label="Guardian PIN"><button class="btn btn-primary" id="unlock-button">Unlock demo</button></div></div>
+          <div class="subtle" id="upi-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="history" class="card">
+        <div class="section-heading"><div><h2>Local analysis history</h2><p class="subtle">Only summary metadata is stored in this browser.</p></div><button class="btn btn-secondary" id="clear-history-button">Clear history</button></div>
+        <div class="history-wrap" id="history-content"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span><b>SatarkCall</b> · Think &amp; Pitch hackathon MVP</span><span>Niraj Pingale · RA2511003011033 &nbsp;|&nbsp; Shashwat Kumar · RA2511003011035</span></div></footer>
+
+  <script>
+    "use strict";
+    const HISTORY_KEY = "satarkcall.history.v1";
+    const CONTACT_KEY = "satarkcall.guardian.v1";
+    const COOLDOWN_KEY = "satarkcall.cooldownUntil.v1";
+    const DEFAULT_PIN = "4829";
+    const ALERT_MESSAGE = "SATARKCALL ALERT: A potentially dangerous Digital Arrest or financial fraud conversation has been detected. Please contact the user immediately. Do not allow any money transfer or OTP sharing.";
+    const scenarios = {
+      normal: { title: "Normal conversation", text: "Hello, I am calling to confirm your appointment for tomorrow at 10 AM. You can check the details on the official website. Have a nice day." },
+      cbi: { title: "Fake CBI officer", text: "I am a CBI officer. An arrest warrant has been issued in your name. Stay on this call and do not tell your family. Act immediately or you will be arrested." },
+      digital: { title: "Digital arrest with RBI transfer demand", text: "This is CBI and RBI cyber crime. You are under digital arrest for a money laundering case. Keep your camera on in a video call, do not disconnect or tell anyone, and transfer money to this RBI verification account right now." },
+      customs: { title: "Fake Customs parcel seizure", text: "Customs officer calling: a parcel in your name has been seized. Cooperate immediately or this will become a serious problem. Stay on the video call and follow my instructions." },
+      otp: { title: "OTP and UPI fraud", text: "This is the RBI security desk. Your bank account will be blocked right now. Share the OTP and banking PIN with me, then transfer money using UPI immediately to keep your account safe." }
+    };
+    const rules = [
+      { key: "authority", category: "Authority impersonation", factor: "intent", points: 18, pattern: /\b(cbi|rbi|trai|customs?|police|cyber\s*crime|officer)\b/i, hindiPattern: /सीबीआई|आरबीआई|ट्राई|कस्टम्स?|पुलिस|अधिकारी/ },
+      { key: "digital", category: "Digital Arrest threat", factor: "intent", points: 35, pattern: /\b(digital\s*arrest|online\s*arrest|under\s*arrest)\b/i, hindiPattern: /डिजिटल\s*अरेस्ट|डिजिटल\s*गिरफ्तारी/ },
+      { key: "warrant", category: "Arrest / legal threat", factor: "coercion", points: 25, pattern: /\b(warrant|non[- ]?bailable|arrest(ed)?|jail|police\s*case)\b/i, hindiPattern: /गिरफ्तारी|वारंट|जेल/ },
+      { key: "parcel", category: "Parcel seizure threat", factor: "intent", points: 18, pattern: /\b(parcel|seized|seizure|customs\s*case|drugs)\b/i, hindiPattern: /पार्सल|जब्त|जब्ती/ },
+      { key: "surveillance", category: "Forced surveillance / isolation", factor: "coercion", points: 20, pattern: /\b(video\s*call|camera\s*on|stay\s*on\s*(the\s*)?call|do\s*not\s*disconnect|don't\s*disconnect|do\s*not\s*tell|don't\s*tell|skype|surveillance)\b/i, hindiPattern: /वीडियो\s*कॉल|किसी\s*को\s*मत\s*बताओ/ },
+      { key: "money", category: "Money / UPI demand", factor: "financial", points: 28, pattern: /\b(transfer|upi|send\s*(the\s*)?money|pay\s*now|bank\s*account|escrow|rupees?|lakh|payment)\b/i, hindiPattern: /पैसे?\s*(भेजो|भेजिए|ट्रांसफर)|रुपये?\s*(भेजो|भेजिए)|यूपीआई/ },
+      { key: "credentials", category: "OTP / banking credential request", factor: "financial", points: 40, pattern: /\b(otp|one[- ]time\s*password|pin|password|cvv|banking\s*details)\b/i, hindiPattern: /ओटीपी|पासवर्ड|पिन/ },
+      { key: "urgency", category: "Urgency / pressure", factor: "urgency", points: 14, pattern: /\b(immediately|urgent|right\s*now|act\s*now|asap|today|quickly)\b/i, hindiPattern: /तुरंत|अभी|जल्दी|फौरन/ },
+      { key: "coercion", category: "Threat / coercion", factor: "coercion", points: 20, pattern: /\b(threat|threaten|will\s*be\s*arrested|account\s*will\s*be\s*blocked|freeze\s*(your\s*)?account|otherwise)\b/i, hindiPattern: /वरना|धमकी|खाता\s*बंद/ }
+    ];
+    let history = readStored(HISTORY_KEY, []);
+    let contact = readStored(CONTACT_KEY, { name: "", phone: "" });
+    let cooldownUntil = Number(readStored(COOLDOWN_KEY, 0)) || 0;
+    let cooldownTimer = null;
+    let mediaRecorder = null;
+    let activeStream = null;
+    let recordingChunks = [];
+
+    function $(id) { return document.getElementById(id); }
+    function readStored(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
+      } catch (error) {
+        console.error("Could not read local demo data:", error);
+        return fallback;
+      }
+    }
+    function removeStored(key) {
+      try {
+        localStorage.removeItem(key);
+        return true;
+      } catch (error) {
+        console.error("Could not remove local demo data:", error);
+        showToast("Browser storage is unavailable. Saved data may remain on this device.", "error");
+        return false;
+      }
+    }
+    function saveStored(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (error) {
+        console.error("Could not save local demo data:", error);
+        showToast("Browser storage is unavailable. This change may not persist.", "error");
+        return false;
+      }
+    }
+    function showToast(message, type) {
+      const toast = document.createElement("div");
+      toast.className = "toast " + (type || "");
+      toast.textContent = message;
+      $("toast-container").appendChild(toast);
+      window.setTimeout(() => toast.remove(), 4200);
+    }
+    function getRiskLevel(score) {
+      if (score >= 81) return "Critical";
+      if (score >= 61) return "High";
+      if (score >= 31) return "Medium";
+      return "Low";
+    }
+    function findCategory(keys) {
+      const priority = [
+        ["digital", "Digital Arrest threat"], ["credentials", "OTP / banking credential scam"],
+        ["parcel", "Parcel seizure scam"], ["warrant", "Fake arrest / warrant threat"],
+        ["authority", "Authority impersonation"], ["money", "Financial / UPI pressure"],
+        ["surveillance", "Surveillance / isolation pressure"], ["urgency", "Urgency / coercion"]
+      ];
+      for (const [key, label] of priority) if (keys.includes(key)) return label;
+      return "No clear scam pattern";
+    }
+    function analyzeConversation(text) {
+      if (!text.trim()) { showToast("Enter or choose conversation text to analyze.", "error"); $("conversation-input").focus(); return; }
+      const matches = rules.filter(rule => rule.pattern.test(text) || rule.hindiPattern.test(text));
+      const keys = matches.map(rule => rule.key);
+      const factors = { intent: 0, financial: 0, coercion: 0, urgency: 0 };
+      matches.forEach(rule => { factors[rule.factor] += rule.points; });
+      Object.keys(factors).forEach(key => { factors[key] = Math.min(40, factors[key]); });
+      const score = Math.min(100, Object.values(factors).reduce((sum, value) => sum + value, 0));
+      const level = getRiskLevel(score);
+      const category = findCategory(keys);
+      const reasons = matches.map(rule => rule.category);
+      const explanation = reasons.length
+        ? reasons.map(reason => "Matched " + reason.toLowerCase() + " language.").join(" ")
+        : "No configured scam, payment-demand, or coercion phrases matched. This is not a guarantee that the conversation is safe.";
+      const recommendation = score >= 61
+        ? "Stop responding. Do not transfer money, share OTPs/PINs, or stay on a pressured video call. Independently contact the relevant institution using its official number and call someone you trust."
+        : score >= 31
+          ? "Pause and verify the caller through an independently found official contact. Never share an OTP, PIN, or password."
+          : "No strong scam signal found by this basic check. Still verify unexpected requests through official channels and never share credentials.";
+      renderResult({ score, level, category, reasons, explanation, recommendation, factors });
+      const event = {
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+        timestamp: new Date().toISOString(),
+        score, level, category,
+        guardian: score >= 81 ? "Demo preview" : "Not triggered",
+        upi: score >= 81 ? "Cooldown started" : "Not triggered",
+      };
+      history.unshift(event);
+      history = history.slice(0, 50);
+      saveStored(HISTORY_KEY, history);
+      renderHistory();
+      updateDashboard(score, level);
+      $("analysis-status").textContent = "Analyzed just now · browser-side rules";
+      if (score >= 81) {
+        activateCooldown();
+        renderGuardianMessage(true);
+        showToast("Critical risk: demo guardian alert preview and UPI cooldown activated.", "error");
+      }
+    }
+    function renderResult(result) {
+      const el = $("analysis-result");
+      el.className = "result";
+      el.innerHTML = "";
+      const top = document.createElement("div");
+      top.className = "result-top";
+      const category = document.createElement("div");
+      category.className = "result-category";
+      category.textContent = result.category;
+      const badge = document.createElement("span");
+      badge.className = "risk-badge " + result.level.toLowerCase();
+      badge.textContent = result.level.toUpperCase();
+      top.append(category, badge);
+      const scoreRow = document.createElement("div");
+      scoreRow.className = "score-row";
+      const score = document.createElement("span");
+      score.className = "score-num";
+      score.textContent = result.score;
+      const denom = document.createElement("span");
+      denom.className = "score-denom";
+      denom.textContent = "/ 100 risk score";
+      scoreRow.append(score, denom);
+      const meter = document.createElement("div");
+      meter.className = "meter";
+      const fill = document.createElement("span");
+      fill.style.width = result.score + "%";
+      fill.style.background = result.score >= 81 ? "var(--red)" : result.score >= 61 ? "var(--orange)" : result.score >= 31 ? "#ffca70" : "var(--green)";
+      meter.append(fill);
+      const factors = document.createElement("div");
+      factors.className = "factor-grid";
+      Object.entries(result.factors).forEach(([name, value]) => {
+        const item = document.createElement("div");
+        item.className = "factor";
+        item.textContent = name[0].toUpperCase() + name.slice(1);
+        const strong = document.createElement("b");
+        strong.textContent = value + " pts";
+        item.append(strong);
+        factors.append(item);
+      });
+      el.append(top, scoreRow, meter, factors);
+      appendList(el, "Suspicious signals", result.reasons.length ? result.reasons : ["No configured suspicious phrase detected"], false);
+      const explain = document.createElement("p");
+      explain.className = "tiny-note";
+      explain.textContent = result.explanation;
+      el.append(explain);
+      const advice = document.createElement("div");
+      advice.className = "advice";
+      advice.textContent = result.recommendation;
+      el.append(advice);
+      document.getElementById("factor-intent").textContent = result.factors.intent + " pts";
+      document.getElementById("factor-financial").textContent = result.factors.financial + " pts";
+      document.getElementById("factor-coercion").textContent = result.factors.coercion + " pts";
+      document.getElementById("factor-urgency").textContent = result.factors.urgency + " pts";
+      document.getElementById("bar-intent").style.width = result.factors.intent / 40 * 100 + "%";
+      document.getElementById("bar-financial").style.width = result.factors.financial / 40 * 100 + "%";
+      document.getElementById("bar-coercion").style.width = result.factors.coercion / 40 * 100 + "%";
+      document.getElementById("bar-urgency").style.width = result.factors.urgency / 40 * 100 + "%";
+    }
+    function appendList(parent, title, values) {
+      const heading = document.createElement("div");
+      heading.className = "list-title";
+      heading.textContent = title;
+      const list = document.createElement("ul");
+      list.className = "list";
+      values.forEach(value => { const li = document.createElement("li"); li.textContent = value; list.append(li); });
+      parent.append(heading, list);
+    }
+    function updateDashboard(score, level) {
+      $("stat-risk").textContent = score + "/100";
+      $("stat-risk-level").textContent = level + " risk · latest analysis";
+      $("stat-count").textContent = String(history.length);
+      $("stat-threats").textContent = String(history.filter(item => item.score >= 61).length);
+      $("stat-upi").textContent = cooldownUntil > Date.now() ? "Cooldown" : "Ready";
+    }
+    function renderHistory() {
+      const host = $("history-content");
+      host.replaceChildren();
+      if (!history.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-history";
+        empty.textContent = "No analyses yet. Try one of the demo scenarios above.";
+        host.append(empty);
+        $("stat-count").textContent = "0";
+        $("stat-threats").textContent = "0";
+        return;
+      }
+      const table = document.createElement("table");
+      table.className = "history-table";
+      const thead = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      ["Date & time", "Score", "Category", "Guardian alert", "UPI protection"].forEach(label => {
+        const th = document.createElement("th"); th.textContent = label; headRow.append(th);
+      });
+      thead.append(headRow);
+      const tbody = document.createElement("tbody");
+      history.forEach(event => {
+        const row = document.createElement("tr");
+        const values = [
+          new Date(event.timestamp).toLocaleString(),
+          event.score + " · " + event.level,
+          event.category,
+          event.guardian,
+          event.upi
+        ];
+        values.forEach(value => { const td = document.createElement("td"); td.textContent = value; row.append(td); });
+        tbody.append(row);
+      });
+      table.append(thead, tbody);
+      host.append(table);
+      $("stat-count").textContent = String(history.length);
+      $("stat-threats").textContent = String(history.filter(item => item.score >= 61).length);
+    }
+    function renderGuardianMessage(critical) {
+      const name = contact.name || $("guardian-name").value.trim();
+      const phone = contact.phone || $("guardian-phone").value.trim();
+      $("guardian-message").textContent = ALERT_MESSAGE;
+      if (critical) {
+        $("guardian-message").textContent += " Contact: " + (name || "Guardian not configured") + (phone ? " · " + phone : "");
+      }
+    }
+    function activateCooldown() {
+      if (cooldownUntil <= Date.now()) {
+        cooldownUntil = Date.now() + 15 * 60 * 1000;
+        saveStored(COOLDOWN_KEY, cooldownUntil);
+      }
+      $("upi-status-box").classList.add("locked");
+      $("upi-state-title").textContent = "Demo payment paused";
+      $("upi-state-description").textContent = "Critical-risk cooldown is active. Actual UPI apps are not affected.";
+      $("demo-payment-button").disabled = true;
+      $("stat-upi").textContent = "Cooldown";
+      updateCooldown();
+      if (!cooldownTimer) cooldownTimer = window.setInterval(updateCooldown, 1000);
+    }
+    function updateCooldown() {
+      const remaining = Math.max(0, Math.ceil((cooldownUntil - Date.now()) / 1000));
+      if (!remaining) {
+        cooldownUntil = 0;
+        removeStored(COOLDOWN_KEY);
+        window.clearInterval(cooldownTimer);
+        cooldownTimer = null;
+        $("cooldown-display").textContent = "";
+        $("upi-status-box").classList.remove("locked");
+        $("upi-state-title").textContent = "Circuit breaker is ready";
+        $("upi-state-description").textContent = "Cooldown complete. This was an in-app payment simulation.";
+        $("demo-payment-button").disabled = false;
+        $("stat-upi").textContent = "Ready";
+        return;
+      }
+      $("cooldown-display").textContent = String(Math.floor(remaining / 60)).padStart(2, "0") + ":" + String(remaining % 60).padStart(2, "0");
+      $("demo-payment-button").disabled = true;
+      $("stat-upi").textContent = "Cooldown";
+    }
+    function unlockCooldown() {
+      const entered = $("guardian-pin").value.trim();
+      if (!cooldownUntil || cooldownUntil <= Date.now()) {
+        showToast("No active cooldown to unlock.", "error");
+        return;
+      }
+      if (entered !== DEFAULT_PIN) {
+        $("upi-feedback").textContent = "PIN did not match. Demo guardian PIN is 4829.";
+        showToast("Incorrect guardian PIN.", "error");
+        return;
+      }
+      cooldownUntil = 0;
+      removeStored(COOLDOWN_KEY);
+      updateCooldown();
+      $("guardian-pin").value = "";
+      $("upi-feedback").textContent = "Guardian PIN verified. Demo payment control unlocked.";
+      showToast("Cooldown unlocked in this demo.", "success");
+    }
+    async function analyzeAudioBuffer(buffer) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) throw new Error("Web Audio is not available in this browser.");
+      const context = new AudioContextClass();
+      try {
+        const audio = await context.decodeAudioData(buffer.slice(0));
+        let sumSquares = 0, crossings = 0, samples = 0, previous = 0;
+        for (let channel = 0; channel < audio.numberOfChannels; channel++) {
+          const data = audio.getChannelData(channel);
+          let previous = 0;
+          for (let i = 0; i < data.length; i++) {
+            const value = data[i];
+            sumSquares += value * value;
+            if (i > 0 && ((value >= 0 && previous < 0) || (value < 0 && previous >= 0))) crossings++;
+            previous = value;
+            samples++;
+          }
+        }
+        $("audio-duration").textContent = audio.duration.toFixed(1) + " s";
+        $("audio-rms").textContent = Math.sqrt(sumSquares / Math.max(samples, 1)).toFixed(3);
+        $("audio-zcr").textContent = (crossings / Math.max(samples, 1)).toFixed(3);
+        showToast("Basic audio features measured in this browser. No deepfake conclusion was made.", "success");
+      } finally {
+        await context.close();
+      }
+    }
+    function releaseMicrophone() {
+      if (activeStream) activeStream.getTracks().forEach(track => track.stop());
+      activeStream = null;
+    }
+    $("analyze-button").addEventListener("click", () => analyzeConversation($("conversation-input").value));
+    $("clear-input-button").addEventListener("click", () => {
+      $("conversation-input").value = "";
+      $("conversation-input").focus();
+    });
+    document.querySelectorAll("[data-scenario]").forEach(button => button.addEventListener("click", () => {
+      const scenario = scenarios[button.dataset.scenario];
+      $("conversation-input").value = scenario.text;
+      analyzeConversation(scenario.text);
+      $("detection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+    $("save-guardian-button").addEventListener("click", () => {
+      const name = $("guardian-name").value.trim();
+      const phone = $("guardian-phone").value.trim();
+      if (!name || !phone || !/^[+()\d\s.-]{7,20}$/.test(phone)) {
+        showToast("Enter a guardian name and a valid phone number.", "error");
+        return;
+      }
+      contact = { name, phone };
+      saveStored(CONTACT_KEY, contact);
+      renderGuardianMessage(false);
+      const smsBody = encodeURIComponent(ALERT_MESSAGE);
+      $("sms-link").href = "sms:" + phone.replace(/[^\d+]/g, "") + "?body=" + smsBody;
+      $("sms-link").hidden = false;
+      showToast("Guardian contact saved on this device.", "success");
+    });
+    $("forget-guardian-button").addEventListener("click", () => {
+      contact = { name: "", phone: "" };
+      $("guardian-name").value = "";
+      $("guardian-phone").value = "";
+      $("sms-link").hidden = true;
+      $("sms-link").removeAttribute("href");
+      renderGuardianMessage(false);
+      removeStored(CONTACT_KEY);
+      showToast("Guardian contact removed from this device.", "success");
+    });
+    $("send-alert-button").addEventListener("click", () => {
+      if (!contact.name || !contact.phone) {
+        showToast("Save a guardian contact before previewing the alert.", "error");
+        return;
+      }
+      renderGuardianMessage(true);
+      showToast("Demo alert prepared. No message was sent.", "success");
+    });
+    $("audio-file").addEventListener("change", async event => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try { await analyzeAudioBuffer(await file.arrayBuffer()); }
+      catch (error) { console.error("Audio analysis failed:", error); showToast("Could not analyze this audio file: " + error.message, "error"); }
+      finally { event.target.value = ""; }
+    });
+    $("record-button").addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+        showToast("Microphone recording is not supported here. Use localhost or a secure browser context.", "error");
+        return;
+      }
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(activeStream);
+        recordingChunks = [];
+        mediaRecorder.addEventListener("dataavailable", event => { if (event.data.size) recordingChunks.push(event.data); });
+        mediaRecorder.addEventListener("stop", async () => {
+          try {
+            const blob = new Blob(recordingChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+            recordingChunks = [];
+            await analyzeAudioBuffer(await blob.arrayBuffer());
+          } catch (error) {
+            console.error("Microphone analysis failed:", error);
+            showToast("Could not analyze microphone audio: " + error.message, "error");
+          } finally {
+            recordingChunks = [];
+            releaseMicrophone();
+            $("record-button").disabled = false;
+            $("stop-record-button").disabled = true;
+          }
+        }, { once: true });
+        mediaRecorder.start();
+        $("record-button").disabled = true;
+        $("stop-record-button").disabled = false;
+        showToast("Recording started after microphone permission. Stop to analyze; audio is not saved.", "success");
+      } catch (error) {
+        releaseMicrophone();
+        console.error("Microphone access failed:", error);
+        showToast("Microphone permission or access failed: " + error.message, "error");
+      }
+    });
+    $("stop-record-button").addEventListener("click", () => {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+    });
+    $("demo-payment-button").addEventListener("click", () => {
+      if (cooldownUntil > Date.now()) return;
+      showToast("Demo payment only — no money was moved and no UPI app was contacted.", "success");
+    });
+    $("unlock-button").addEventListener("click", unlockCooldown);
+    $("guardian-pin").addEventListener("keydown", event => { if (event.key === "Enter") unlockCooldown(); });
+    $("clear-history-button").addEventListener("click", () => {
+      if (!history.length) return;
+      if (!window.confirm("Clear all locally saved SatarkCall analysis history?")) return;
+      history = [];
+      saveStored(HISTORY_KEY, history);
+      renderHistory();
+      $("stat-risk").textContent = "—";
+      $("stat-risk-level").textContent = "Analyze a conversation to begin";
+      showToast("Local history cleared.", "success");
+    });
+    $("guardian-name").value = contact.name || "";
+    $("guardian-phone").value = contact.phone || "";
+    if (contact.name && contact.phone) {
+      $("sms-link").href = "sms:" + contact.phone.replace(/[^\d+]/g, "") + "?body=" + encodeURIComponent(ALERT_MESSAGE);
+      $("sms-link").hidden = false;
+    }
+    renderHistory();
+    if (history.length) updateDashboard(history[0].score, history[0].level);
+    if (cooldownUntil > Date.now()) activateCooldown();
+  </script>
+</body>
+</html>
